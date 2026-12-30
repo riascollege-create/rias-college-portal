@@ -21,6 +21,8 @@
 }
 
 body {
+  width: 100%;
+  overflow-x: hidden;
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
@@ -154,7 +156,7 @@ header p {
 
 .courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.25rem;
 }
 
@@ -211,7 +213,7 @@ header p {
 .info-strip {
   margin-top: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1rem;
 }
 
@@ -262,7 +264,7 @@ header p {
 
 #studentForm {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   gap: 1.15rem;
 }
 
@@ -350,7 +352,7 @@ header p {
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 1.25rem;
   margin-bottom: 1.75rem;
 }
@@ -402,7 +404,8 @@ header p {
   padding: 0.55rem 0.85rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  min-width: 240px;
+  min-width: 0;
+  flex: 1 1 200px;
 }
 
 .table-wrapper {
@@ -456,12 +459,36 @@ td {
 }
 
 @media (max-width: 640px) {
+  header {
+    padding: 1.25rem 1rem;
+  }
+
   header h1 {
     font-size: 1.5rem;
   }
 
+  .container {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+
+  .card {
+    padding: 1.15rem;
+  }
+
+  .nav-tabs,
+  .nav-btn,
   #submitBtn,
+  .btn-primary,
+  .btn-secondary,
+  .admin-actions-bar,
   .admin-actions-bar input {
     width: 100%;
+  }
+
+  .form-group input,
+  .form-group select,
+  .admin-actions-bar input {
+    font-size: 16px;
   }
 }
