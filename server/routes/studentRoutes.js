@@ -1,6 +1,10 @@
+const { sendNewAdmissionAlert } = require('../config/mailer');
+
+
 const express = require('express');
 const router = express.Router();
 const Student = require('../models/students');
+
 const AdmissionCounter = require('../models/admissionCounter');
 
 const ALLOWED_STATUSES = ['Active', 'Graduated', 'Deferred', 'Suspended'];
@@ -122,6 +126,16 @@ router.post('/', async (req, res) => {
       course,
       phone,
     });
+
+        // Send Gmail alert to college owner
+    try {
+      await sendNewAdmissionAlert(student);
+    } catch (emailError) {
+      console.error('Email notification failed:', emailError.message);
+    }
+
+    res.status(201).json(student);
+
 
     res.status(201).json(student);
   } catch (error) {
