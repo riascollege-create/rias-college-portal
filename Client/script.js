@@ -1,6 +1,6 @@
-console.log('script.js loaded');
+console.log('script.js loaded')
 
-const subdomain = 'rias-college-portal';
+const subdomain = 'rias-college-portal-0qqz'; 
 const domain = 'onrender.com';
 const route = '/api/students';
 const API_URL = 'https://' + subdomain + '.' + domain + route;
